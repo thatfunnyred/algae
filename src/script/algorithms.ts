@@ -1,7 +1,9 @@
 function generateBubbleSort(unsortedArray: number[]) {
     let duplicateArray: number[] = [...unsortedArray];
     let steps: number[][] = [];
-    let sorted = false;
+    let pointerSteps: number[] = [];
+    let texts: string[] = [];
+    let sorted: boolean = false;
 
     while(!sorted)
     {
@@ -15,13 +17,17 @@ function generateBubbleSort(unsortedArray: number[]) {
                 duplicateArray[i + 1] = num1;
 
                 sorted = false;
+                texts.push(`${num1} > ${num2}, swap!`);
             }
 
             steps.push([...duplicateArray]);
+            pointerSteps.push(i + 1);
+
+            texts.push(`${num1} > ${num2}, don't swap!`);
         }
     }
 
-    return steps;
+    return [steps, pointerSteps, texts];
 }
 
 export { generateBubbleSort }

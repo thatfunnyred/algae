@@ -1,3 +1,52 @@
+#home-page-content {
+    display: flex;
+}
+
+#home-page-left {
+    display: flex;
+    flex-direction: column;
+
+    width: 50vw;
+    height: 100%;
+
+    padding: 24px;
+}
+
+#home-page-right {
+    display: flex;
+    flex-direction: column;
+
+    width: 50vw;
+    height: 100%;
+
+    padding: 24px;
+}
+
+#algorithm-select {
+    width: 250px;
+    height: 60px;
+    margin-bottom: 18px;
+
+    filter: url(#wobble);
+    border: 4px dashed var(--ink);
+
+    background: white;
+    color: var(--ink);
+
+    font-size: 16px;
+    font-weight: 600;
+
+    outline: none;
+    cursor: pointer;
+}
+
+#algorithm-select option {
+    background: white;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+}
+
 #display {
     width: 50vw;
     height: 60vh;
@@ -19,25 +68,42 @@
     width: 20px;
 
     position: absolute;
+    bottom: 85%;
 
     font-size: 32px;
     font-weight: 600;
     transform: rotate(90deg);
     text-align: center;
 
-    transition: all 0.4s ease;
+    transition: all 0.1s ease;
 }
 
 .active {
     background-color: white;
 }
 
-.data-rods {
+.data-rod-container {
+    height: 100%;
+
+    display: flex;
     flex: 1;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.data-rods {
+    width: 100%;
 
     background-color: var(--color3);
     border: 3px solid var(--ink);
     border-bottom: none;
+
+    filter: url(#crayon);
 }
 
 .data-rods:nth-child(2n) {
