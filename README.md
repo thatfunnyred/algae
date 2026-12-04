@@ -1,6 +1,12 @@
 # Algae
 It is a small website that I made to visualise algorithms as they take steps, and each step to be evaluated and explained. it is made in a cartoonish and crayon style, to impose teenagers to try and learn new algorithms while having fun.
 
+## Description
+It is a basic visualizer for sorting algorithms, path finding algorithms, and other algorithms. It helps visualize the algorithm along with the reason to why did it make that step to sort the array. In future I am also thinking to add an AI interface to answer questions to why and how to solve a algorithm, further more, I am thinking to include games on sorting algorithms as an exercise and test how much the user knows.
+
+## Screenshots
+![Screenshot of the app](show-case.png)
+
 ## Features
 - Algorithm Visualization
 - Playback controls

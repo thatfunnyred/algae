@@ -90,7 +90,7 @@ export default function HomePage() {
                         <div id="current-pointer">{">"}</div>
 
                         {currentArray.map((value: number, key: number) => (
-                            <div className="data-rod-container" key={key}> 
+                            <div className="data-rod-container" key={key} style={{width: `calc(100% / ${UNSORTED_ARRAY.length})`, fontSize: `calc(400px * ${1 / UNSORTED_ARRAY.length})`}}> 
                                 {value}
                                 <div key={key} className="data-rods" style={{height: `calc(80% * ${value}/${UNSORTED_ARRAY.length})`}}></div>
                             </div>
