@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home-styles.css"
 import { generateRandomArray } from "../script/data";
-import { generateBubbleSort } from "../script/algorithms";
+import { sortArray } from "../script/algorithms";
 
 export default function HomePage() {
     const lengthRef = useRef<HTMLInputElement>(null);
@@ -11,14 +11,17 @@ export default function HomePage() {
 
     const [STEPS, SET_STEPS] = useState<number[][]>([]);
     const [POINTER_STEPS, SET_POINTER_STEPS] = useState<number[]>([]);  
+    const [TEXTS, SET_TEXTS] = useState<string[]>([]);  
     const [running, setRunning] = useState(false);
     const [currentArray, setCurrentArray] = useState(UNSORTED_ARRAY);
 
     useEffect(() => {
-        const [steps, pointerSteps]: any = generateBubbleSort(UNSORTED_ARRAY);
+        const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
+        const [steps, pointerSteps, texts]: any = sortArray(UNSORTED_ARRAY, algorithmSelect.value);
 
         SET_STEPS(steps);
         SET_POINTER_STEPS(pointerSteps);
+        SET_TEXTS(texts);
         setCurrentArray(UNSORTED_ARRAY);
         setCurrentStep(0);
         setRunning(false);
@@ -50,6 +53,11 @@ export default function HomePage() {
                 pointer.style.left = `calc((100% - 36px) * ${POINTER_STEPS[currentStep] / UNSORTED_ARRAY.length} + 18px - (100% - 36px) / ${2 * UNSORTED_ARRAY.length})`;
                 // pointer.style.bottom = `calc(80% * ${currentArray[POINTER_STEPS[currentStep]] / UNSORTED_ARRAY.length})`;
             }
+
+            const pointerText = document.getElementById("pointer-text");
+            if (pointerText) {
+                pointerText.textContent = TEXTS[currentStep];
+            }
         }
     }, [currentStep, STEPS]);
 
@@ -71,7 +79,19 @@ export default function HomePage() {
         const length = parseInt(lengthRef.current?.value ?? "");
         const randomArray  = generateRandomArray(length);
         SET_UNSORTED_ARRAY(randomArray);
-    }
+    };
+
+    const handleAlgorithmChange = () => {
+        const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
+        const [steps, pointerSteps, texts]: any = sortArray(currentArray, algorithmSelect.value);
+
+        SET_STEPS(steps);
+        SET_POINTER_STEPS(pointerSteps);
+        SET_TEXTS(texts);
+        setCurrentArray(currentArray);
+        setCurrentStep(0);
+        setRunning(false);
+    };
 
     return (
         <div id="home-page-container">
@@ -79,7 +99,7 @@ export default function HomePage() {
                 <div id="home-page-left">
 
                     {/* display for the list to be sorted */}
-                    <select id="algorithm-select">
+                    <select id="algorithm-select" onChange={handleAlgorithmChange}>
                         <option value="bubble-sort">Bubble Sort</option>
                         <option value="selection-sort">Selection Sort</option>
                         <option value="insertion-sort">Insertion Sort</option>
@@ -87,7 +107,10 @@ export default function HomePage() {
 
                     <div id="display">
 
-                        <div id="current-pointer">{">"}</div>
+                        <div id="current-pointer">
+                            <div id="pointer-text"></div>
+                            <div id="pointer-triangle">{">"}</div>
+                        </div>
 
                         {currentArray.map((value: number, key: number) => (
                             <div className="data-rod-container" key={key} style={{width: `calc(100% / ${UNSORTED_ARRAY.length})`, fontSize: `calc(400px * ${1 / UNSORTED_ARRAY.length})`}}> 
