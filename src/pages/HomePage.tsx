@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home-styles.css"
-import { generateRandomArray } from "../script/data";
+import { generateRandomArray, getAlgorithmExplanation } from "../script/data";
 import { sortArray } from "../script/algorithms";
 
 export default function HomePage() {
@@ -12,8 +12,17 @@ export default function HomePage() {
     const [STEPS, SET_STEPS] = useState<number[][]>([]);
     const [POINTER_STEPS, SET_POINTER_STEPS] = useState<number[]>([]);  
     const [TEXTS, SET_TEXTS] = useState<string[]>([]);  
-    const [running, setRunning] = useState(false);
-    const [currentArray, setCurrentArray] = useState(UNSORTED_ARRAY);
+    const [running, setRunning] = useState<boolean>(false);
+    const [currentArray, setCurrentArray] = useState<number[]>(UNSORTED_ARRAY);
+    const [algoExplanation, setAlgoExplanation] = useState<string[]>([]);
+    const [exampleSteps, setExampleSteps] = useState<number[][]>([]);
+
+    useEffect(() => {
+        const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
+        const [explanation, exampleSteps]: any = getAlgorithmExplanation(algorithmSelect.value);
+        setAlgoExplanation(explanation);
+        setExampleSteps(exampleSteps);
+    }, []);
 
     useEffect(() => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
@@ -83,7 +92,12 @@ export default function HomePage() {
 
     const handleAlgorithmChange = () => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
+
         const [steps, pointerSteps, texts]: any = sortArray(currentArray, algorithmSelect.value);
+        
+        const [explanation, exampleSteps]: any = getAlgorithmExplanation(algorithmSelect.value);
+        setAlgoExplanation(explanation);
+        setExampleSteps(exampleSteps);
 
         SET_STEPS(steps);
         SET_POINTER_STEPS(pointerSteps);
@@ -138,7 +152,25 @@ export default function HomePage() {
                     </div>
                 </div>
                 <div id="home-page-right">
-                    
+                    <div id="explanation-container">
+                        <div id="explanation-title">Explanation</div>
+                        {algoExplanation.map((step: string, key: number) => (
+                            <div key={key} className="explanation-step"><strong style={{fontWeight: 900}}>{key + 1 + `)`}</strong> {step}</div>
+                        ))}
+                        <div id="example-step-container">
+                            {exampleSteps.map((step: number[], key: number) => (
+                                <>
+                                    <div key={key} className="example-step">
+                                        {step.map((num: number, key: number) => (
+                                            <div className="example-step-value" key={key}>{num}</div>
+                                        ))}
+                                    </div>
+
+                                    {key % 2 == 0 && <div key={key + 1} className="example-step-arrow">{`---------->`}</div>}
+                                </>
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
