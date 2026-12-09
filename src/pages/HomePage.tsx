@@ -11,6 +11,7 @@ export default function HomePage() {
 
     const [STEPS, SET_STEPS] = useState<number[][]>([]);
     const [POINTER_STEPS, SET_POINTER_STEPS] = useState<number[]>([]);  
+    const [timeTaken, setTimeTaken] = useState<number>();
     const [TEXTS, SET_TEXTS] = useState<string[]>([]);  
     const [running, setRunning] = useState<boolean>(false);
     const [currentArray, setCurrentArray] = useState<number[]>(UNSORTED_ARRAY);
@@ -26,11 +27,12 @@ export default function HomePage() {
 
     useEffect(() => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
-        const [steps, pointerSteps, texts]: any = sortArray(UNSORTED_ARRAY, algorithmSelect.value);
+        const [steps, pointerSteps, texts, timeTaken]: any = sortArray(UNSORTED_ARRAY, algorithmSelect.value);
 
         SET_STEPS(steps);
         SET_POINTER_STEPS(pointerSteps);
         SET_TEXTS(texts);
+        setTimeTaken(timeTaken);
         setCurrentArray(UNSORTED_ARRAY);
         setCurrentStep(0);
         setRunning(false);
@@ -93,7 +95,7 @@ export default function HomePage() {
     const handleAlgorithmChange = () => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
 
-        const [steps, pointerSteps, texts]: any = sortArray(currentArray, algorithmSelect.value);
+        const [steps, pointerSteps, texts, timeTaken]: any = sortArray(currentArray, algorithmSelect.value);
         
         const [explanation, exampleSteps]: any = getAlgorithmExplanation(algorithmSelect.value);
         setAlgoExplanation(explanation);
@@ -102,6 +104,7 @@ export default function HomePage() {
         SET_STEPS(steps);
         SET_POINTER_STEPS(pointerSteps);
         SET_TEXTS(texts);
+        setTimeTaken(timeTaken);
         setCurrentArray(currentArray);
         setCurrentStep(0);
         setRunning(false);
@@ -113,11 +116,16 @@ export default function HomePage() {
                 <div id="home-page-left">
 
                     {/* display for the list to be sorted */}
-                    <select id="algorithm-select" onChange={handleAlgorithmChange}>
-                        <option value="bubble-sort">Bubble Sort</option>
-                        <option value="selection-sort">Selection Sort</option>
-                        <option value="insertion-sort">Insertion Sort</option>
-                    </select>
+                    <div id="top-bar-container">
+                        <select id="algorithm-select" onChange={handleAlgorithmChange}>
+                            <option value="bubble-sort">Bubble Sort</option>
+                            <option value="selection-sort">Selection Sort</option>
+                            <option value="insertion-sort">Insertion Sort</option>
+                            <option value="eff-insertion-sort">Effective Insertion Sort</option>
+                        </select>
+
+                        <div id="display-time-taken">{timeTaken} ms</div>
+                    </div>
 
                     <div id="display">
 

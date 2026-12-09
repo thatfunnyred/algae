@@ -6,6 +6,8 @@ function sortArray(unsortedArray: number[], sortingAlgorithm: string) {
             return generateSelectionSort(unsortedArray);
         case "insertion-sort":
             return generateInsertionSort(unsortedArray);
+        case "eff-insertion-sort":
+            return generateEffectiveInsertionSort(unsortedArray);
         default:
             return generateBubbleSort(unsortedArray);
     }
@@ -17,6 +19,8 @@ function generateBubbleSort(unsortedArray: number[]) {
     let pointerSteps: number[] = [1];
     let texts: string[] = ["step 0"];
     let sorted: boolean = false;
+    let startTime = performance.now();
+    let timeTaken = 0;
 
     while(!sorted)
     {
@@ -40,7 +44,9 @@ function generateBubbleSort(unsortedArray: number[]) {
         }
     }
 
-    return [steps, pointerSteps, texts];
+    timeTaken = (performance.now() - startTime) / 1000;
+
+    return [steps, pointerSteps, texts, timeTaken];
 }
 
 function generateSelectionSort(unsortedArray: number[]) {
@@ -49,6 +55,8 @@ function generateSelectionSort(unsortedArray: number[]) {
     let steps: number[][] = [[...duplicateArray]];
     let pointerSteps: number[] = [1];
     let texts: string[] = ["step 0"];
+    let startTime = performance.now();
+    let timeTaken = 0;
 
     while(currentSorted < unsortedArray.length) {
         let minIndex = currentSorted;
@@ -74,7 +82,9 @@ function generateSelectionSort(unsortedArray: number[]) {
         currentSorted++;
     }
 
-    return [steps, pointerSteps, texts];
+    timeTaken = (performance.now() - startTime) / 1000;
+
+    return [steps, pointerSteps, texts, timeTaken];
 }
 
 function generateInsertionSort(unsortedArray: number[]) {
@@ -83,6 +93,8 @@ function generateInsertionSort(unsortedArray: number[]) {
     let pointerSteps: number[] = [1];
     let texts: string[] = ["step 0"];
     let sorted: boolean = false;
+    let startTime = performance.now();
+    let timeTaken = 0;
 
     while(!sorted) {
         sorted = true;
@@ -111,9 +123,56 @@ function generateInsertionSort(unsortedArray: number[]) {
             texts.push(`Current sorted index: ${i}, min index: ${correctIndex}`);
         }
     }
-    
 
-    return [steps, pointerSteps, texts];
+    timeTaken = (performance.now() - startTime) / 1000;
+
+    return [steps, pointerSteps, texts, timeTaken];
+}
+
+function generateEffectiveInsertionSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+    let steps: number[][] = [[...duplicateArray]];
+    let pointerSteps: number[] = [1];
+    let texts: string[] = ["step 0"];
+    let sorted: boolean = false;
+    let startTime = performance.now();
+    let timeTaken = 0;
+
+    let num = 0;
+    while(!sorted) {
+        sorted = true;
+
+
+        for(let i = 1 + num; i < unsortedArray.length; i++) {
+
+            let correctIndex = i;
+            for(let j = i - 1; j >= 0; j--) {
+                if(duplicateArray[j] > duplicateArray[i]) {
+                    sorted = false;
+                    
+                    correctIndex = j;
+                }
+            }
+
+            if(correctIndex != i) {
+                const num1 = duplicateArray[i];
+                const num2 = duplicateArray[correctIndex];
+                
+                duplicateArray[i] = num2;
+                duplicateArray[correctIndex] = num1;
+            }
+
+            steps.push([...duplicateArray]);
+            pointerSteps.push(i + 1);
+            texts.push(`Current sorted index: ${i}, min index: ${correctIndex}`);
+        }
+
+        num++;
+    }
+    
+    timeTaken = (performance.now() - startTime) / 1000;
+
+    return [steps, pointerSteps, texts, timeTaken];
 }
 
 export { sortArray }
