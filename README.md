@@ -17,8 +17,11 @@ It is a basic visualizer for sorting algorithms, path finding algorithms, and ot
 
     ### Sorting Algorithms
     - [x] Bubble Sort
+    - [x] Selection Sort
+    - [x] Insertion Sort
+    - [x] Bogo Sort
+    - [x] Quick Sort
     - [ ] Merge Sort
-    - [ ] Quick Sort
 
     ### Pathfinding Algorithms
     - Coming soon
@@ -44,7 +47,8 @@ algae/
 │   │
 │   ├── script/
 │   │   ├── algorithms.ts  # Algorithm implementations
-│   │   └── data.ts        # Data and random array generation
+│   │   └── data.ts        # Data and random array 
+│   │   └── utils.ts        # utility functions
 │   │
 │   ├── styles/
 │   │   └── home-styles.css  # Styling for the main page
