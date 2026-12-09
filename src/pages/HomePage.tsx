@@ -69,6 +69,9 @@ export default function HomePage() {
             if (pointerText) {
                 pointerText.textContent = TEXTS[currentStep];
             }
+
+            const popSound = document.getElementById("pop-audio-player") as HTMLAudioElement;
+            popSound.play();
         }
     }, [currentStep, STEPS]);
 
@@ -76,20 +79,32 @@ export default function HomePage() {
         setCurrentStep(prev =>
             Math.min(prev + 1, STEPS.length - 1)
         );
+
+        const clickSound = document.getElementById("click-audio-player") as HTMLAudioElement;
+        clickSound.play();
     };
 
     const handlePrevStep = () => {
         setCurrentStep(prev => Math.max(prev - 1, 0));
+
+        const clickSound = document.getElementById("click-audio-player") as HTMLAudioElement;
+        clickSound.play();
     };
 
     const handlePlay = () => {
         setRunning(prev => !prev);
+
+        const clickSound = document.getElementById("click-audio-player") as HTMLAudioElement;
+        clickSound.play();
     };
 
     const handleShuffle = () => {
         const length = parseInt(lengthRef.current?.value ?? "");
         const randomArray  = generateRandomArray(length);
         SET_UNSORTED_ARRAY(randomArray);
+
+        const clickSound = document.getElementById("click-audio-player") as HTMLAudioElement;
+        clickSound.play();
     };
 
     const handleAlgorithmChange = () => {
@@ -112,6 +127,9 @@ export default function HomePage() {
 
     return (
         <div id="home-page-container">
+            <audio id="pop-audio-player" src="/sfx/pop.mp3"></audio>
+            <audio id="click-audio-player" src="/sfx/click.mp3"></audio>
+
             <div id="home-page-content">
                 <div id="home-page-left">
 
@@ -119,9 +137,12 @@ export default function HomePage() {
                     <div id="top-bar-container">
                         <select id="algorithm-select" onChange={handleAlgorithmChange}>
                             <option value="bubble-sort">Bubble Sort</option>
+                            <option value="eff-bubble-sort">Effective Bubble Sort</option>
                             <option value="selection-sort">Selection Sort</option>
                             <option value="insertion-sort">Insertion Sort</option>
                             <option value="eff-insertion-sort">Effective Insertion Sort</option>
+                            <option value="bogo-sort">Bogo Sort</option>
+                            <option value="quick-sort">Quick Sort</option>
                         </select>
 
                         <div id="display-time-taken">{timeTaken} ms</div>
