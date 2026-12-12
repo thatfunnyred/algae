@@ -270,7 +270,7 @@ function generateQuickSort(unsortedArray: number[]) {
     duplicateArray = [...left, pivot, ...right];
     steps.push([...duplicateArray]);
     pointerSteps.push(1);
-    texts.push("texts");
+    texts.push(`Pivot: ${pivot}`);
 
     const [lefts]: any = left.length <= 1 ? [[left]] : generateQuickSort(left);
     const [rights]: any = right.length <= 1 ? [[right]] : generateQuickSort(right);
@@ -283,7 +283,7 @@ function generateQuickSort(unsortedArray: number[]) {
         duplicateArray = [...leftNode, pivot, ...rightNode];
         steps.push([...duplicateArray]);
         pointerSteps.push(1);
-        texts.push("texts");
+        texts.push(`Left Pivot: ${pivot}`);
 
         num++;
     }

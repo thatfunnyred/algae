@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/home-styles.css"
+import "../styles/logo-style.css"
 import { generateRandomArray, getAlgorithmExplanation } from "../script/data";
 import { sortArray } from "../script/algorithms";
 
@@ -11,7 +12,7 @@ export default function HomePage() {
 
     const [STEPS, SET_STEPS] = useState<number[][]>([]);
     const [POINTER_STEPS, SET_POINTER_STEPS] = useState<number[]>([]);  
-    const [timeTaken, setTimeTaken] = useState<number>();
+    const [timeTaken, setTimeTaken] = useState<number>(0);
     const [TEXTS, SET_TEXTS] = useState<string[]>([]);  
     const [running, setRunning] = useState<boolean>(false);
     const [currentArray, setCurrentArray] = useState<number[]>(UNSORTED_ARRAY);
@@ -130,6 +131,34 @@ export default function HomePage() {
             <audio id="pop-audio-player" src="/sfx/pop.mp3"></audio>
             <audio id="click-audio-player" src="/sfx/click.mp3"></audio>
 
+            <div id="logo-container">
+                <div id="line-1" className="line" />
+                <div id="line-2" className="line" />
+                <div id="line-3" className="line" />
+                <div id="line-4" className="line" />
+                <div id="line-5" className="line" />
+                
+                <div id="line-6" className="line" />
+
+                <div id="line-7" className="line" />
+                <div id="line-8" className="line" />
+                <div id="line-9" className="line" />
+                <div id="line-10" className="line" />
+                <div id="line-11" className="line" />
+
+                <div id="line-12" className="line" />
+                <div id="line-13" className="line" />
+                <div id="line-14" className="line" />
+                <div id="line-15" className="line" />
+                <div id="line-16" className="line" />
+
+                <div id="line-17" className="line" />
+                <div id="line-18" className="line" />
+                <div id="line-19" className="line" />
+                <div id="line-20" className="line" />
+                <div id="line-21" className="line" />
+            </div>
+
             <div id="home-page-content">
                 <div id="home-page-left">
 
@@ -145,7 +174,7 @@ export default function HomePage() {
                             <option value="quick-sort">Quick Sort</option>
                         </select>
 
-                        <div id="display-time-taken">{timeTaken} ms</div>
+                        <div id="display-time-taken">{(Number(timeTaken)).toFixed(8)} ms</div>
                     </div>
 
                     <div id="display">
