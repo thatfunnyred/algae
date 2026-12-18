@@ -22,23 +22,9 @@ function generateRandomArray(length: number) {
 function getAlgorithmExplanation(algorithm: string) {
     let explanation: string[] = [];
     let exampleSteps: number[][] = [];
+    let algoCode: string = "";
 
     switch(algorithm) {
-        case "bubble-sort":
-        default:
-            explanation = [
-                "Sorts the array using multiple passes. After the first pass, the maximum goes to end (its correct position). Same way, after second pass, the second largest goes to second last position and so on.",
-                "In every pass, process only those that have already not moved to correct position. After k passes, the largest k must have been moved to the last k positions.",
-                "In a pass, we consider remaining elements and compare all adjacent and swap if larger element is before a smaller element. If we keep doing this, we get the largest (among the remaining elements) at its correct position."
-            ];
-
-            exampleSteps = [
-                [2, 3, 1],
-                [2, 1, 3],
-                [2, 1, 3],
-                [1, 2, 3]
-            ];
-            break;
         case "selection-sort":
             explanation = [
                 "Find the smallest element and swap it with the first element. This way we get the smallest element at its correct position.",
@@ -52,6 +38,33 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 3, 2],
                 [1, 2, 3]
             ];
+
+            algoCode = `function generateSelectionSort(unsortedArray: number[]) {
+    let currentSorted = 0;
+    let duplicateArray: number[] = [...unsortedArray];
+
+    while(currentSorted < unsortedArray.length) {
+        let minIndex = currentSorted;
+
+        for(let i = currentSorted + 1; i < unsortedArray.length; i++) {
+            if(duplicateArray[i] < duplicateArray[minIndex]) {
+                minIndex = i;
+            }
+        }
+
+        if(minIndex !== currentSorted) {
+            const num1: number = duplicateArray[currentSorted];
+            const num2: number = duplicateArray[minIndex];
+
+            duplicateArray[currentSorted] = num2;
+            duplicateArray[minIndex] = num1;
+        }
+
+        currentSorted++;
+    }
+
+    return [...duplicateArray];
+}`;
             break;
         case "insertion-sort":
             explanation = [
@@ -69,6 +82,37 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 3, 2],
                 [1, 2, 3]
             ];
+
+            algoCode = `function generateInsertionSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+    let sorted: boolean = false;
+
+    while(!sorted) {
+        sorted = true;
+
+        for(let i = 1; i < unsortedArray.length; i++) {
+
+            let correctIndex = i;
+            for(let j = i - 1; j >= 0; j--) {
+                if(duplicateArray[j] > duplicateArray[i]) {
+                    sorted = false;
+                    
+                    correctIndex = j;
+                }
+            }
+
+            if(correctIndex != i) {
+                const num1 = duplicateArray[i];
+                const num2 = duplicateArray[correctIndex];
+                
+                duplicateArray[i] = num2;
+                duplicateArray[correctIndex] = num1;
+            }
+        }
+    }
+
+    return [...duplicateArray];
+}`;
             break;
         case "eff-insertion-sort":
             explanation = [
@@ -87,6 +131,40 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 3, 2],
                 [1, 2, 3]
             ];
+
+            algoCode = `function generateEffectiveInsertionSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+    let sorted: boolean = false;
+
+    let num = 0;
+    while(!sorted) {
+        sorted = true;
+
+        for(let i = 1 + num; i < unsortedArray.length; i++) {
+
+            let correctIndex = i;
+            for(let j = i - 1; j >= 0; j--) {
+                if(duplicateArray[j] > duplicateArray[i]) {
+                    sorted = false;
+                    
+                    correctIndex = j;
+                }
+            }
+
+            if(correctIndex != i) {
+                const num1 = duplicateArray[i];
+                const num2 = duplicateArray[correctIndex];
+                
+                duplicateArray[i] = num2;
+                duplicateArray[correctIndex] = num1;
+            }
+        }
+
+        num++;
+    }
+
+    return [...duplicateArray];
+}`;
             break;
         case "eff-bubble-sort":
             explanation = [
@@ -102,6 +180,32 @@ function getAlgorithmExplanation(algorithm: string) {
                 [2, 1, 3],
                 [1, 2, 3]
             ];
+
+            algoCode = `function generateEffectiveBubbleSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+    let sorted: boolean = false;
+    let num: number = 0;
+
+    while(!sorted)
+    {
+        sorted = true;
+
+        for(let i = 0; i < duplicateArray.length - 1 - num; i++) {
+            const num1 = duplicateArray[i];
+            const num2 = duplicateArray[i + 1];
+            if(num1 > num2) {
+                duplicateArray[i] = num2;
+                duplicateArray[i + 1] = num1;
+
+                sorted = false;
+            }
+        }
+
+        num++;
+    }
+
+    return [...duplicateArray];
+}`;
             break;
         case "bogo-sort":
             explanation = [
@@ -117,6 +221,22 @@ function getAlgorithmExplanation(algorithm: string) {
                 [2, 1, 3],
                 [1, 2, 3]
             ];
+
+            algoCode = `function generateBogoSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+    let sorted: boolean = false;
+
+    let num = 0;
+    while(!sorted && num < 500) {
+
+        duplicateArray = randomiseArray(duplicateArray);
+        sorted = isSorted(duplicateArray);
+
+        num++;
+    }
+
+    return [steps, pointerSteps, texts];
+}`;
             break;
          case "quick-sort":
             explanation = [
@@ -132,10 +252,80 @@ function getAlgorithmExplanation(algorithm: string) {
                 [2, 1, 3],
                 [1, 2, 3]
             ];
+
+            algoCode = `function generateQuickSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+
+    const pivotIndex: number = Math.floor(Math.random() * unsortedArray.length);
+    const pivot = unsortedArray[pivotIndex];
+
+    let left: number[] = [];
+    let right: number[] = [];
+
+    for(let i = 0; i < unsortedArray.length; i++) {
+        if(unsortedArray[i] < pivot) left.push(unsortedArray[i]);
+        if(unsortedArray[i] > pivot) right.push(unsortedArray[i]);
+    }
+
+    duplicateArray = [...left, pivot, ...right];
+
+    const [lefts]: any = left.length <= 1 ? [[left]] : generateQuickSort(left);
+    const [rights]: any = right.length <= 1 ? [[right]] : generateQuickSort(right);
+
+    let index = 0;
+    while(lefts.length > index || rights.length > index) {
+        const leftNode: number[] = lefts.length > index ? lefts[index] : lefts[lefts.length - 1];
+        const rightNode: number[] = rights.length > index ? rights[index] : rights[rights.length - 1];
+
+        duplicateArray = [...leftNode, pivot, ...rightNode];
+
+        index++;
+    }
+
+    return [...duplicateArray];
+}`;
+            break;
+        case "bubble-sort":
+        default:
+            explanation = [
+                "Sorts the array using multiple passes. After the first pass, the maximum goes to end (its correct position). Same way, after second pass, the second largest goes to second last position and so on.",
+                "In every pass, process only those that have already not moved to correct position. After k passes, the largest k must have been moved to the last k positions.",
+                "In a pass, we consider remaining elements and compare all adjacent and swap if larger element is before a smaller element. If we keep doing this, we get the largest (among the remaining elements) at its correct position."
+            ];
+
+            exampleSteps = [
+                [2, 3, 1],
+                [2, 1, 3],
+                [2, 1, 3],
+                [1, 2, 3]
+            ];
+
+            algoCode = `function generateBubbleSort(unsortedArray: number[]) {
+    let duplicateArray: number[] = [...unsortedArray];
+    let sorted: boolean = false;
+
+    while(!sorted)
+    {
+        sorted = true;
+
+        for(let i = 0; i < duplicateArray.length - 1; i++) {
+            const num1 = duplicateArray[i];
+            const num2 = duplicateArray[i + 1];
+            if(num1 > num2) {
+                duplicateArray[i] = num2;
+                duplicateArray[i + 1] = num1;
+
+                sorted = false;
+            }
+        }
+    }
+
+    return [...duplicateArray];
+}`;
             break;
     }
 
-    return [explanation, exampleSteps];
+    return [explanation, exampleSteps, algoCode];
 }
 
 export {generateRandomArray, getAlgorithmExplanation}

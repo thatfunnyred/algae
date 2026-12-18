@@ -4,6 +4,8 @@ import "../styles/logo-style.css"
 import { generateRandomArray, getAlgorithmExplanation } from "../script/data";
 import { sortArray } from "../script/algorithms";
 
+import Editor from "@monaco-editor/react";
+
 export default function HomePage() {
     const lengthRef = useRef<HTMLInputElement>(null);
     const [currentStep, setCurrentStep] = useState(0);
@@ -18,12 +20,17 @@ export default function HomePage() {
     const [currentArray, setCurrentArray] = useState<number[]>(UNSORTED_ARRAY);
     const [algoExplanation, setAlgoExplanation] = useState<string[]>([]);
     const [exampleSteps, setExampleSteps] = useState<number[][]>([]);
+    const [currentTabSelect, setCurrentTabSelect] = useState<string>("explain");
+    const [currentAlgo, setCurrentAlgo] = useState<string>("");
+
+    const [code, setCode] = useState("");
 
     useEffect(() => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
-        const [explanation, exampleSteps]: any = getAlgorithmExplanation(algorithmSelect.value);
+        const [explanation, exampleSteps, algoCode]: any = getAlgorithmExplanation(algorithmSelect.value);
         setAlgoExplanation(explanation);
         setExampleSteps(exampleSteps);
+        setCode(algoCode);
     }, []);
 
     useEffect(() => {
@@ -110,12 +117,15 @@ export default function HomePage() {
 
     const handleAlgorithmChange = () => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
+        const algo = algorithmSelect.value;
 
-        const [steps, pointerSteps, texts, timeTaken]: any = sortArray(currentArray, algorithmSelect.value);
+        const [steps, pointerSteps, texts, timeTaken]: any = sortArray(currentArray, algo);
         
-        const [explanation, exampleSteps]: any = getAlgorithmExplanation(algorithmSelect.value);
+        const [explanation, exampleSteps, algoCode]: any = getAlgorithmExplanation(algo);
         setAlgoExplanation(explanation);
         setExampleSteps(exampleSteps);
+        setCode(algoCode);
+        setCurrentAlgo(algo);
 
         SET_STEPS(steps);
         SET_POINTER_STEPS(pointerSteps);
@@ -125,6 +135,26 @@ export default function HomePage() {
         setCurrentStep(0);
         setRunning(false);
     };
+
+    const handleTabSelectChange = (tab: string) => {
+        const selectTabExplain = document.getElementById("tab-select-explain");
+        const selectTabCode = document.getElementById("tab-select-code");
+        switch(tab)
+        {
+            case "explain":
+                selectTabExplain?.classList.add("tab-select-active");
+                selectTabCode?.classList.remove("tab-select-active");
+                break;
+            case "code":
+                selectTabCode?.classList.add("tab-select-active");
+                selectTabExplain?.classList.remove("tab-select-active");
+                break;
+            default: 
+                break;
+        }
+
+        setCurrentTabSelect(tab);
+    }
 
     return (
         <div id="home-page-container">
@@ -172,6 +202,7 @@ export default function HomePage() {
                             <option value="eff-insertion-sort">Effective Insertion Sort</option>
                             <option value="bogo-sort">Bogo Sort</option>
                             <option value="quick-sort">Quick Sort</option>
+                            <option value="custom">Custom</option>
                         </select>
 
                         <div id="display-time-taken">{(Number(timeTaken)).toFixed(8)} ms</div>
@@ -210,24 +241,50 @@ export default function HomePage() {
                     </div>
                 </div>
                 <div id="home-page-right">
-                    <div id="explanation-container">
-                        <div id="explanation-title">Explanation</div>
-                        {algoExplanation.map((step: string, key: number) => (
-                            <div key={key} className="explanation-step"><strong style={{fontWeight: 900}}>{key + 1 + `)`}</strong> {step}</div>
-                        ))}
-                        <div id="example-step-container">
-                            {exampleSteps.map((step: number[], key: number) => (
-                                <>
-                                    <div key={key} className="example-step">
-                                        {step.map((num: number, key: number) => (
-                                            <div className="example-step-value" key={key}>{num}</div>
-                                        ))}
-                                    </div>
+                    <div id="tab-select-container">
+                        <div id="tab-select-explain" className="tab-select-active" onClick={() => { handleTabSelectChange("explain") }}>EXPLAIN</div>
+                        <div id="tab-select-code" onClick={() => { handleTabSelectChange("code") }}>CODE</div>
+                    </div>
+                    <div id="right-container">
+                        {currentTabSelect == "explain" ? 
+                            <div id="explanation-container">
+                                <div id="explanation-title">Explanation</div>
+                                    {algoExplanation.map((step: string, key: number) => (
+                                        <div key={key} className="explanation-step"><strong style={{fontWeight: 900}}>{key + 1 + `)`}</strong> {step}</div>
+                                    ))}
+                                    <div id="example-step-container">
+                                        {exampleSteps.map((step: number[], key: number) => (
+                                            <>
+                                                <div key={key} className="example-step">
+                                                    {step.map((num: number, key: number) => (
+                                                        <div className="example-step-value" key={key}>{num}</div>
+                                                    ))}
+                                                </div>
 
-                                    {key % 2 == 0 && <div key={key + 1} className="example-step-arrow">{`---------->`}</div>}
-                                </>
-                            ))}
-                        </div>
+                                                {key % 2 == 0 && <div key={key + 1} className="example-step-arrow">{`---------->`}</div>}
+                                            </>
+                                        ))}
+                                </div>
+                            </div> :
+                            <div id="code-container">
+                                <h1 id="language-title">Typescript</h1>
+                                <Editor
+                                    height="526px"
+                                    language="typescript"
+                                    theme="vs-dark"
+                                    value={code}
+                                    onChange={(value) => setCode(value || "")}
+                                    options={{
+                                        minimap: { enabled: false },
+                                        fontSize: 16,
+                                        automaticLayout: true,
+                                        wordWrap: "off",
+                                        lineNumbers: "on",
+                                        readOnly: currentAlgo == "custom" ? false : true
+                                    }}
+                                />
+                            </div>
+                        }
                     </div>
                 </div>
             </div>
