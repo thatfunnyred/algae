@@ -6,6 +6,12 @@ import { sortArray } from "../script/algorithms";
 
 import Editor from "@monaco-editor/react";
 
+declare global {
+  interface Window {
+    generateSort: (unsortedArray: number[]) => void;
+  }
+}
+
 export default function HomePage() {
     const lengthRef = useRef<HTMLInputElement>(null);
     const [currentStep, setCurrentStep] = useState(0);
@@ -24,6 +30,45 @@ export default function HomePage() {
     const [currentAlgo, setCurrentAlgo] = useState<string>("");
 
     const [code, setCode] = useState("");
+    const [bashOutput, setBashOutput] = useState("");
+
+    const loadCustomFunction = () => {
+        try {
+            const value = localStorage.getItem("custom-code") ?? "";
+
+            const executeCode = new Function(`
+                ${value}
+
+                if (typeof generateSort !== "function") {
+                    throw new Error("generateSort() function not found");
+                }
+
+                return generateSort;
+            `);
+
+            const generateSort = executeCode();
+
+            // Test the function
+            const testResult = generateSort([...UNSORTED_ARRAY]);
+
+            if (!Array.isArray(testResult) || testResult.length === 0 || !testResult.every((step: any) => Array.isArray(step) && step.every((num: any) => typeof num === "number"))) {
+                setBashOutput("Invalid sorting steps returned");
+                throw new Error("Invalid sorting steps returned");
+            }
+            
+            window.generateSort = generateSort;
+            
+            return testResult;
+            
+        } catch (error) {
+            delete (window as any).generateSort;
+            
+            console.error("Custom algorithm error: ", error);
+            setBashOutput("Custom algorithm error: " + error);
+
+            return null;
+        }
+    }
 
     useEffect(() => {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
@@ -34,16 +79,28 @@ export default function HomePage() {
     }, []);
 
     useEffect(() => {
-        const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
-        const [steps, pointerSteps, texts, timeTaken]: any = sortArray(UNSORTED_ARRAY, algorithmSelect.value);
+        const newArray: number[] = [...UNSORTED_ARRAY];
 
-        SET_STEPS(steps);
-        SET_POINTER_STEPS(pointerSteps);
-        SET_TEXTS(texts);
-        setTimeTaken(timeTaken);
-        setCurrentArray(UNSORTED_ARRAY);
-        setCurrentStep(0);
         setRunning(false);
+        setCurrentStep(0);
+        setCurrentArray(newArray);
+
+        let algoSteps: any = [];
+        if(getCurrentAlgo() != "custom") {
+            const [steps, pointerSteps, texts, timeTaken]: any = sortArray([...currentArray], getCurrentAlgo());
+            
+            SET_POINTER_STEPS(pointerSteps);
+            SET_TEXTS(texts);
+            setTimeTaken(timeTaken);
+            algoSteps = steps;
+        }else{
+            SET_POINTER_STEPS([]);
+            SET_TEXTS([]);
+            setTimeTaken(0);
+            algoSteps = sortArray(currentArray, "custom");
+        }
+        
+        SET_STEPS(algoSteps);
     }, [UNSORTED_ARRAY]);
 
     useEffect(() => {
@@ -72,9 +129,9 @@ export default function HomePage() {
                 pointer.style.left = `calc((100% - 36px) * ${POINTER_STEPS[currentStep] / UNSORTED_ARRAY.length} + 18px - (100% - 36px) / ${2 * UNSORTED_ARRAY.length})`;
                 // pointer.style.bottom = `calc(80% * ${currentArray[POINTER_STEPS[currentStep]] / UNSORTED_ARRAY.length})`;
             }
-
+            
             const pointerText = document.getElementById("pointer-text");
-            if (pointerText) {
+            if (pointerText && getCurrentAlgo() != "custom") {
                 pointerText.textContent = TEXTS[currentStep];
             }
 
@@ -100,6 +157,19 @@ export default function HomePage() {
     };
 
     const handlePlay = () => {
+        if (getCurrentAlgo() === "custom") {
+            const algoSteps = loadCustomFunction();
+
+            if (!algoSteps) {
+                setRunning(false);
+                SET_STEPS([]);
+                return;
+            }
+
+            SET_STEPS(algoSteps);
+            setCurrentStep(0);
+        }
+
         setRunning(prev => !prev);
 
         const clickSound = document.getElementById("click-audio-player") as HTMLAudioElement;
@@ -107,9 +177,13 @@ export default function HomePage() {
     };
 
     const handleShuffle = () => {
-        const length = parseInt(lengthRef.current?.value ?? "");
+        const length = parseInt(lengthRef.current?.value ?? "10");
         const randomArray  = generateRandomArray(length);
         SET_UNSORTED_ARRAY(randomArray);
+
+        setCurrentArray(randomArray);
+        setCurrentStep(0);
+        setRunning(false);
 
         const clickSound = document.getElementById("click-audio-player") as HTMLAudioElement;
         clickSound.play();
@@ -119,21 +193,30 @@ export default function HomePage() {
         const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
         const algo = algorithmSelect.value;
 
-        const [steps, pointerSteps, texts, timeTaken]: any = sortArray(currentArray, algo);
         
         const [explanation, exampleSteps, algoCode]: any = getAlgorithmExplanation(algo);
         setAlgoExplanation(explanation);
         setExampleSteps(exampleSteps);
         setCode(algoCode);
         setCurrentAlgo(algo);
-
-        SET_STEPS(steps);
-        SET_POINTER_STEPS(pointerSteps);
-        SET_TEXTS(texts);
-        setTimeTaken(timeTaken);
-        setCurrentArray(currentArray);
+        
         setCurrentStep(0);
         setRunning(false);
+        setCurrentArray(currentArray);
+        
+        let algoSteps: any = [];
+        if(getCurrentAlgo() != "custom") {
+            const [steps, pointerSteps, texts, timeTaken]: any = sortArray(currentArray, algo);
+            
+            SET_POINTER_STEPS(pointerSteps);
+            SET_TEXTS(texts);
+            setTimeTaken(timeTaken);
+            algoSteps = steps;
+        }else{
+            algoSteps = sortArray(currentArray, "custom");
+        }
+        
+        SET_STEPS(algoSteps);
     };
 
     const handleTabSelectChange = (tab: string) => {
@@ -154,6 +237,22 @@ export default function HomePage() {
         }
 
         setCurrentTabSelect(tab);
+    }
+
+    const updateCustomCode = (value: string) => {
+        if(getCurrentAlgo() != "custom") return;
+        
+        setCode(value);
+
+        localStorage.setItem("custom-code", value);
+    }
+
+    const getCurrentAlgo = (): string => {
+        const algorithmSelect = document.getElementById("algorithm-select") as HTMLSelectElement;
+        if(!algorithmSelect) return "";
+
+        const algo = algorithmSelect.value;
+        return algo;
     }
 
     return (
@@ -269,11 +368,11 @@ export default function HomePage() {
                             <div id="code-container">
                                 <h1 id="language-title">Typescript</h1>
                                 <Editor
-                                    height="526px"
-                                    language="typescript"
+                                    height="376px"
+                                    language="javascript"
                                     theme="vs-dark"
                                     value={code}
-                                    onChange={(value) => setCode(value || "")}
+                                    onChange={(value) => updateCustomCode(value || "")}
                                     options={{
                                         minimap: { enabled: false },
                                         fontSize: 16,
@@ -283,6 +382,22 @@ export default function HomePage() {
                                         readOnly: currentAlgo == "custom" ? false : true
                                     }}
                                 />
+                                <div id="code-separator"></div>
+                                <Editor
+                                    height="156px"
+                                    language="bash"
+                                    value={bashOutput}
+                                    theme="vs-dark"
+                                    options={{
+                                        minimap: { enabled: false },
+                                        fontSize: 16,
+                                        automaticLayout: true,
+                                        wordWrap: "on",
+                                        lineNumbers: "off",
+                                        readOnly: true
+                                    }}>
+
+                                </Editor>
                             </div>
                         }
                     </div>

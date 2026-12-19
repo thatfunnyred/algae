@@ -2,8 +2,6 @@ import { isSorted, randomiseArray } from "../script/utils";
 
 function sortArray(unsortedArray: number[], sortingAlgorithm: string) {
     switch(sortingAlgorithm) {
-        case "bubble-sort":
-            return generateBubbleSort(unsortedArray);
         case "selection-sort":
             return generateSelectionSort(unsortedArray);
         case "insertion-sort":
@@ -16,6 +14,10 @@ function sortArray(unsortedArray: number[], sortingAlgorithm: string) {
             return generateQuickSort(unsortedArray);
         case "bogo-sort":
             return generateBogoSort(unsortedArray);
+        case "custom":
+            return window.generateSort(unsortedArray);
+            break;
+        case "bubble-sort":
         default:
             return generateBubbleSort(unsortedArray);
     }

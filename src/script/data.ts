@@ -39,9 +39,9 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateSelectionSort(unsortedArray: number[]) {
+            algoCode = `function generateSelectionSort(unsortedArray) {
     let currentSorted = 0;
-    let duplicateArray: number[] = [...unsortedArray];
+    let duplicateArray = [...unsortedArray];
 
     while(currentSorted < unsortedArray.length) {
         let minIndex = currentSorted;
@@ -53,8 +53,8 @@ function getAlgorithmExplanation(algorithm: string) {
         }
 
         if(minIndex !== currentSorted) {
-            const num1: number = duplicateArray[currentSorted];
-            const num2: number = duplicateArray[minIndex];
+            const num1 = duplicateArray[currentSorted];
+            const num2 = duplicateArray[minIndex];
 
             duplicateArray[currentSorted] = num2;
             duplicateArray[minIndex] = num1;
@@ -83,9 +83,9 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateInsertionSort(unsortedArray: number[]) {
-    let duplicateArray: number[] = [...unsortedArray];
-    let sorted: boolean = false;
+            algoCode = `function generateInsertionSort(unsortedArray) {
+    let duplicateArray = [...unsortedArray];
+    let sorted = false;
 
     while(!sorted) {
         sorted = true;
@@ -132,9 +132,9 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateEffectiveInsertionSort(unsortedArray: number[]) {
-    let duplicateArray: number[] = [...unsortedArray];
-    let sorted: boolean = false;
+            algoCode = `function generateEffectiveInsertionSort(unsortedArray) {
+    let duplicateArray = [...unsortedArray];
+    let sorted = false;
 
     let num = 0;
     while(!sorted) {
@@ -181,9 +181,9 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateEffectiveBubbleSort(unsortedArray: number[]) {
-    let duplicateArray: number[] = [...unsortedArray];
-    let sorted: boolean = false;
+            algoCode = `function generateEffectiveBubbleSort(unsortedArray) {
+    let duplicateArray = [...unsortedArray];
+    let sorted = false;
     let num: number = 0;
 
     while(!sorted)
@@ -222,9 +222,9 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateBogoSort(unsortedArray: number[]) {
-    let duplicateArray: number[] = [...unsortedArray];
-    let sorted: boolean = false;
+            algoCode = `function generateBogoSort(unsortedArray) {
+    let duplicateArray = [...unsortedArray];
+    let sorted = false;
 
     let num = 0;
     while(!sorted && num < 500) {
@@ -253,14 +253,14 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateQuickSort(unsortedArray: number[]) {
-    let duplicateArray: number[] = [...unsortedArray];
+            algoCode = `function generateQuickSort(unsortedArray) {
+    let duplicateArray = [...unsortedArray];
 
-    const pivotIndex: number = Math.floor(Math.random() * unsortedArray.length);
+    const pivotIndex = Math.floor(Math.random() * unsortedArray.length);
     const pivot = unsortedArray[pivotIndex];
 
-    let left: number[] = [];
-    let right: number[] = [];
+    let left = [];
+    let right = [];
 
     for(let i = 0; i < unsortedArray.length; i++) {
         if(unsortedArray[i] < pivot) left.push(unsortedArray[i]);
@@ -269,13 +269,13 @@ function getAlgorithmExplanation(algorithm: string) {
 
     duplicateArray = [...left, pivot, ...right];
 
-    const [lefts]: any = left.length <= 1 ? [[left]] : generateQuickSort(left);
-    const [rights]: any = right.length <= 1 ? [[right]] : generateQuickSort(right);
+    const [lefts] = left.length <= 1 ? [[left]] : generateQuickSort(left);
+    const [rights] = right.length <= 1 ? [[right]] : generateQuickSort(right);
 
     let index = 0;
     while(lefts.length > index || rights.length > index) {
-        const leftNode: number[] = lefts.length > index ? lefts[index] : lefts[lefts.length - 1];
-        const rightNode: number[] = rights.length > index ? rights[index] : rights[rights.length - 1];
+        const leftNode = lefts.length > index ? lefts[index] : lefts[lefts.length - 1];
+        const rightNode = rights.length > index ? rights[index] : rights[rights.length - 1];
 
         duplicateArray = [...leftNode, pivot, ...rightNode];
 
@@ -284,6 +284,18 @@ function getAlgorithmExplanation(algorithm: string) {
 
     return [...duplicateArray];
 }`;
+            break;
+        case "custom":
+            algoCode = `function generateSort(unsortedArray: number[]) {
+    let steps: number[][];
+    steps.push([...unsortedArray]);
+
+    //run your sorting code and push the updated array in every step to @steps
+
+    return steps;
+}`;
+
+            algoCode = localStorage.getItem("custom-code") ?? algoCode;
             break;
         case "bubble-sort":
         default:
@@ -300,9 +312,9 @@ function getAlgorithmExplanation(algorithm: string) {
                 [1, 2, 3]
             ];
 
-            algoCode = `function generateBubbleSort(unsortedArray: number[]) {
-    let duplicateArray: number[] = [...unsortedArray];
-    let sorted: boolean = false;
+            algoCode = `function generateBubbleSort(unsortedArray) {
+    let duplicateArray = [...unsortedArray];
+    let sorted = false;
 
     while(!sorted)
     {
