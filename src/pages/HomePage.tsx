@@ -248,10 +248,10 @@ export default function HomePage() {
     const handleResetCode = () => {
         if(getCurrentAlgo() != "custom") return;
         const algoCode = `function generateSort(unsortedArray) {
-    let steps;
-    steps.push([...unsortedArray]);
+    let steps = []; // stores all the individual steps taken by the algorithm.
+    steps.push([...unsortedArray]); // pushing the initial array for the first step.
 
-    //run your sorting code and push the updated array in every step to @steps
+    // run your sorting code and push the updated array to steps with every step taken
 
     return steps;
 }`

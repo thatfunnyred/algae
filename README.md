@@ -22,9 +22,22 @@ It is a basic visualizer for sorting algorithms, path finding algorithms, and ot
     - [x] Bogo Sort
     - [x] Quick Sort
     - [ ] Merge Sort
+    - [x] Custom Sorting Algorithm
 
     ### Pathfinding Algorithms
     - Coming soon
+
+## Usage of Custom Algorithms
+```
+function generateSort(unsortedArray) {
+    let steps = [];
+    steps.push([...unsortedArray]);
+
+    //run your sorting code and push the updated array in every step to @steps
+
+    return steps;
+}
+```
 
 ## Tech Stack
 - React
@@ -52,9 +65,16 @@ algae/
 │   │
 │   ├── styles/
 │   │   └── home-styles.css  # Styling for the main page
+│   │   └── logo-style.css  # Styling for the app logo
+│   │
+│   ├── styles/
+│   │   └── visuals/
+│   │       └── fonts/
+│   │           └── fonts.css #styling for fonts
 │   │
 │   ├── App.tsx
 │   └── main.tsx
+│   └── index.css
 │
 ├── index.html
 ├── package.json
