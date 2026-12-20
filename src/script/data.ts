@@ -286,8 +286,8 @@ function getAlgorithmExplanation(algorithm: string) {
 }`;
             break;
         case "custom":
-            algoCode = `function generateSort(unsortedArray: number[]) {
-    let steps: number[][];
+            algoCode = `function generateSort(unsortedArray) {
+    let steps;
     steps.push([...unsortedArray]);
 
     //run your sorting code and push the updated array in every step to @steps
