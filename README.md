@@ -28,12 +28,14 @@ It is a basic visualizer for sorting algorithms, path finding algorithms, and ot
     - Coming soon
 
 ## Usage of Custom Algorithms
+Write a functon with identifier "generateSort" with params unsorted array of type number[] ([1,4,3,2]). Return an array containing element of type number[] as steps ([[2,3,1], [2,1,3], [1,2,3]])
+
 ```
 function generateSort(unsortedArray) {
-    let steps = [];
-    steps.push([...unsortedArray]);
+    let steps = []; // stores all the individual steps taken by the algorithm.
+    steps.push([...unsortedArray]); // pushing the initial array for the first step.
 
-    //run your sorting code and push the updated array in every step to @steps
+    // run your sorting code and push the updated array to steps with every step taken
 
     return steps;
 }
