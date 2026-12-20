@@ -37,7 +37,7 @@ function generateSort(unsortedArray) {
 
     // run your sorting code and push the updated array to steps with every step taken
 
-    return steps;
+    return steps
 }
 ```
 

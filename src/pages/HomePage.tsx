@@ -65,7 +65,7 @@ export default function HomePage() {
             console.error("Custom algorithm error: ", error);
             setBashOutput("Custom algorithm error: " + error);
 
-            return null;
+            return [];
         }
     }
 
@@ -93,10 +93,11 @@ export default function HomePage() {
             setTimeTaken(timeTaken);
             algoSteps = steps;
         }else{
+            algoSteps = loadCustomFunction();
+
             SET_POINTER_STEPS([]);
             SET_TEXTS([]);
             setTimeTaken(0);
-            algoSteps = sortArray(currentArray, "custom");
         }
         
         SET_STEPS(algoSteps);
